@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SVG Drawing Pad</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ccfbf1, #e0f2fe);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      width: 760px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    p {
+      text-align: center;
+      margin: 0 0 14px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    svg {
+      background-color: #f8fafc;
+      border: 3px solid #0d9488;
+      border-radius: 6px;
+      cursor: crosshair;
+      display: block;
+      margin: auto;
+    }
+
+    .controls {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    button {
+      padding: 8px 18px;
+      font-size: 14px;
+      border: none;
+      border-radius: 6px;
+      background-color: #0d9488;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0f766e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>SVG Drawing Pad</h2>
+    <p>Click and drag inside the box to draw</p>
+
+    <svg id="box" width="700" height="400"></svg>
+
+    <div class="controls">
+      <button onclick="clearCanvas()">Clear Drawing</button>
+    </div>
+  </div>
+
+  <script>
+    let svg = document.getElementById("box");
+    let drawing = false;
+    let line;
+
+    svg.addEventListener("mousedown", function (e) {
+      drawing = true;
+
+      line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      line.setAttribute("fill", "none");
+      line.setAttribute("stroke", "#0f172a");
+      line.setAttribute("stroke-width", "2");
+
+      let rect = svg.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      let y = e.clientY - rect.top;
+
+      line.setAttribute("points", x + "," + y);
+      svg.appendChild(line);
+    });
+
+    svg.addEventListener("mousemove", function (e) {
+      if (!drawing) return;
+
+      let rect = svg.getBoundingClientRect();
+      let x = e.clientX - rect.left;
+      let y = e.clientY - rect.top;
+
+      let points = line.getAttribute("points");
+      line.setAttribute("points", points + " " + x + "," + y);
+    });
+
+    svg.addEventListener("mouseup", function () {
+      drawing = false;
+    });
+
+    svg.addEventListener("mouseleave", function () {
+      drawing = false;
+    });
+
+    function clearCanvas() {
+      svg.innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
